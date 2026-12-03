@@ -2,8 +2,12 @@ package networkaddonsconfig
 
 import (
 	"fmt"
+	"net/http"
+	"net/http/httptest"
 
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+	"k8s.io/client-go/kubernetes"
+	"k8s.io/client-go/rest"
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
@@ -20,6 +24,44 @@ type checkUnit struct {
 
 var _ = Describe("Networkaddonsconfig", func() {
 	const testDataFile = "testdata/data.yaml"
+
+	DescribeTable("When checking resource availability",
+		func(statusCode int, contentType, body string, available, expectError bool) {
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+				w.Header().Set("Content-Type", contentType)
+				w.WriteHeader(statusCode)
+				_, _ = fmt.Fprint(w, body)
+			}))
+			defer server.Close()
+
+			kubeClient, err := kubernetes.NewForConfig(&rest.Config{Host: server.URL})
+			Expect(err).NotTo(HaveOccurred())
+
+			found, err := isResourceAvailable(kubeClient, "networks", "operator.openshift.io", "v1")
+			Expect(found).To(Equal(available))
+			if expectError {
+				Expect(err).To(HaveOccurred())
+			} else {
+				Expect(err).NotTo(HaveOccurred())
+			}
+		},
+		Entry("it should recognize an available resource",
+			http.StatusOK, "application/json", `{}`, true, false),
+		Entry("it should recognize a structured not-found response",
+			http.StatusNotFound, "application/json",
+			`{"kind":"Status","apiVersion":"v1","status":"Failure","message":"the server could not find the requested resource","reason":"NotFound","code":404}`,
+			false, false),
+		Entry("it should recognize a Kubernetes 1.38 structured not-found response",
+			http.StatusNotFound, "application/json",
+			`{"kind":"Status","apiVersion":"v1","status":"Failure","message":"404 page not found","reason":"NotFound","code":404}`,
+			false, false),
+		Entry("it should recognize a plain-text not-found response",
+			http.StatusNotFound, "text/plain", "404 page not found\n", false, false),
+		Entry("it should propagate a forbidden response even when its message contains the old not-found text",
+			http.StatusForbidden, "text/plain", "the server could not find the requested resource", false, true),
+		Entry("it should propagate a server error",
+			http.StatusInternalServerError, "text/plain", "internal server error", false, true),
+	)
 
 	Context("When CR is not labeled", func() {
 		var objs []*unstructured.Unstructured
