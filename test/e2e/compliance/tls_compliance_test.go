@@ -174,7 +174,7 @@ func filterTLSReportsBySpecHost(reports []tlsReport, hosts ...string) []tlsRepor
 var dynamicTextTLSReportConditionTypes = strings.Join([]string{"Available", "CertificateValid", "PQCCompliant"}, " ")
 
 // normalizeConditions strip status.Condition non-deterministic fields values.
-// Removes all condition's LastTransitionTime, Message and Reason attributes.
+// Removes all condition's LastTransitionTime, ObservedGeneration, Message and Reason attributes.
 func normalizeConditions(reports []tlsReport) []tlsReport {
 	clonedReports := slices.Clone(reports)
 	// deep copy Conditions because slices.Clone perform shallow copy
@@ -185,6 +185,7 @@ func normalizeConditions(reports []tlsReport) []tlsReport {
 	for i, report := range clonedReports {
 		for j := range report.Status.Conditions {
 			clonedReports[i].Status.Conditions[j].LastTransitionTime = metav1.Time{}
+			clonedReports[i].Status.Conditions[j].ObservedGeneration = 0
 			clonedReports[i].Status.Conditions[j].Message = ""
 			clonedReports[i].Status.Conditions[j].Reason = ""
 		}
