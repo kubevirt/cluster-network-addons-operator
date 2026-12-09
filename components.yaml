@@ -13,10 +13,10 @@ components:
     metadata: v0.52.0-44-g9e3cfb5
   kubevirt-ipam-controller:
     url: https://github.com/kubevirt/ipam-extensions
-    commit: fa0b3b727438546bb22446e9b08e2b7a1d141950
+    commit: 33bd2d0c81630ad18405a0e94ac2bc1a87462dca
     branch: main
     update-policy: tagged
-    metadata: v0.6.5
+    metadata: v0.6.7
   linux-bridge:
     url: https://github.com/containernetworking/plugins
     commit: c29dc79f96cd50452a247a4591443d2aac033429
