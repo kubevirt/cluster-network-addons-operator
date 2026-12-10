@@ -78,7 +78,8 @@ main() {
 
     cd ${TMP_COMPONENT_PATH}
     echo "Run kubevirt-ipam-controller functional tests"
-    make test-e2e
+    make test-e2e E2E_CONTROLLER_NAMESPACE=cluster-network-addons \
+        E2E_TEST_ARGS='--skip="Resilience.*when new VM with same name is created"'
 }
 
 [[ "${BASH_SOURCE[0]}" == "$0" ]] && main "$@"

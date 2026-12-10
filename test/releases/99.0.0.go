@@ -66,7 +66,7 @@ func init() {
 				ParentName: "kubevirt-ipam-controller-manager",
 				ParentKind: "Deployment",
 				Name:       "manager",
-				Image:      "ghcr.io/kubevirt/ipam-controller@sha256:1f0213ac44b517ec74600934b0b57f57f244d099e679580694675bf98592d704",
+				Image:      "ghcr.io/kubevirt/ipam-controller@sha256:ffaa562e3c550ef243713451e6922d71ca1bacd4d78c7f5c36f41da36c856e8b",
 			},
 		},
 		SupportedSpec: cnao.NetworkAddonsConfigSpec{
