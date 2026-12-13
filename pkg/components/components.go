@@ -752,6 +752,7 @@ func GetClusterRole(allowMultus bool) *rbacv1.ClusterRole {
 					"watch",
 					"create",
 					"update",
+					"patch",
 				},
 			},
 			{
