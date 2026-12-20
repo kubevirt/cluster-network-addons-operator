@@ -21,7 +21,7 @@ jobs:
           google-chrome-stable \
           llvm-* microsoft-edge-stable mono-* \
           mysql-server-core-* php-* php7* \
-          powershell temurin-* zulu-*
+          powershell temurin-*
 
     - name: Run e2e tests
       env:
