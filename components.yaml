@@ -7,10 +7,10 @@ components:
     metadata: 0.14.0
   kubemacpool:
     url: https://github.com/k8snetworkplumbingwg/kubemacpool
-    commit: 9cd62006791feb2f4d1b82df127da18cd46b348f
+    commit: 283570657aa84d9ac5a78c9e7aefff4e7bb8724f
     branch: main
     update-policy: latest
-    metadata: v0.53.0-4-g9cd6200
+    metadata: v0.53.0-5-g2835706
   kubevirt-ipam-controller:
     url: https://github.com/kubevirt/ipam-extensions
     commit: 33bd2d0c81630ad18405a0e94ac2bc1a87462dca
