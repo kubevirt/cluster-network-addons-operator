@@ -42,13 +42,13 @@ func init() {
 				ParentName: "kubemacpool-mac-controller-manager",
 				ParentKind: "Deployment",
 				Name:       "manager",
-				Image:      "quay.io/kubevirt/kubemacpool@sha256:f7db037502fc15b7bc9421f03426f0ef831609178bd24afadfae25f7019865ee",
+				Image:      "quay.io/kubevirt/kubemacpool@sha256:1081722edb62ff2f59259b0ec40c06374d6f92bbb78fe456aad0f9ff90e2545c",
 			},
 			{
 				ParentName: "kubemacpool-cert-manager",
 				ParentKind: "Deployment",
 				Name:       "manager",
-				Image:      "quay.io/kubevirt/kubemacpool@sha256:f7db037502fc15b7bc9421f03426f0ef831609178bd24afadfae25f7019865ee",
+				Image:      "quay.io/kubevirt/kubemacpool@sha256:1081722edb62ff2f59259b0ec40c06374d6f92bbb78fe456aad0f9ff90e2545c",
 			},
 			{
 				ParentName: "ovs-cni-amd64",
