@@ -274,6 +274,7 @@ spec:
 {{ if index . "TLSGroupPreferences" }}
             - "--tls-group-preferences={{ .TLSGroupPreferences }}"
 {{ end }}
+            - --disable-pod-collision-detection
           command:
             - /manager
           env:
