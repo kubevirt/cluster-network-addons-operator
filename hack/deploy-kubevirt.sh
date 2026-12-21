@@ -6,7 +6,8 @@ if [ -z "${KUBEVIRT_VERSION}" ];then
   export KUBEVIRT_VERSION=$(curl -s https://api.github.com/repos/kubevirt/kubevirt/releases | grep tag_name | grep -v -- - | sort -V | tail -1 | awk -F':' '{print $2}' | sed 's/,//' | xargs)
 fi
 
-./cluster/kubectl.sh apply -f https://github.com/kubevirt/kubevirt/releases/download/${KUBEVIRT_VERSION}/kubevirt-operator.yaml
+# Server-side apply avoids the last-applied annotation exceeding the 256KiB limit on the KubeVirt CRD.
+./cluster/kubectl.sh apply --server-side --force-conflicts -f https://github.com/kubevirt/kubevirt/releases/download/${KUBEVIRT_VERSION}/kubevirt-operator.yaml
 
 # Ensure the KubeVirt CRD is created
 count=0
