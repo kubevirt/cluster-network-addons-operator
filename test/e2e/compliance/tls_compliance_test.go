@@ -70,6 +70,7 @@ var _ = Describe("TLS", func() {
 				{Type: "Available", Status: metav1.ConditionTrue},
 				{Type: "TLSCompliant", Status: metav1.ConditionTrue},
 				{Type: "CertificateValid", Status: metav1.ConditionTrue},
+				{Type: "CertificateKeyStrength", Status: metav1.ConditionTrue},
 				{Type: "PQCCompliant", Status: metav1.ConditionTrue},
 			},
 		}
